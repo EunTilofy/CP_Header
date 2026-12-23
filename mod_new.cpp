@@ -1,50 +1,23 @@
 #include "bits/stdc++.h"
-#include <cassert> // assert; omitted by bits/stdc++.h in GCC 16.
-#include <execution> // std::execution; omitted by bits/stdc++.h.
-using namespace std;
-using ll = long long; using ull = unsigned long long; using lll = __int128_t; using db = double; using ld = long double;
-using pii = pair<int, int>; using pll = pair<ll, ll>;
-template<class T, class U> istream& operator>>(istream& is, pair<T, U>& a) { return is >> a.first >> a.second; }
-template<size_t I = 0, class... Ts> void read_tuple(istream& is, tuple<Ts...>& t) { if constexpr (I < sizeof...(Ts)) is >> get<I>(t), read_tuple<I + 1>(is, t); }
-template<class... Ts> istream& operator>>(istream& is, tuple<Ts...>& t) { return read_tuple(is, t), is; }
-template<class T> istream& operator>>(istream& is, vector<T>& a) { for (auto& x : a) is >> x; return is; }
-template<class T, class U> bool cmin(T& x, const U& y) { return y < x ? (x = y, 1) : 0; }
-template<class T, class U> bool cmax(T& x, const U& y) { return x < y ? (x = y, 1) : 0; }
-istream& operator>>(istream& is, lll& x) { string s; is >> s; x = 0; for (char c : s) x = x * 10 + c - '0'; return is; }
-ostream& operator<<(ostream& os, lll x) { if (x < 0) os << '-', x = -x; string s; do s += char('0' + x % 10), x /= 10; while (x); reverse(s.begin(), s.end()); return os << s; }
-#if !defined(ONLINE_JUDGE)
+#include <cassert>
+#include <execution>
+using namespace std;using ll=long long;using ull=unsigned long long;using lll=__int128_t;using db=double;using ld=long double;using pii=pair<int,int>;using pll=pair<ll,ll>;istream& operator>>(istream& i,lll& x){string s;if(!(i>>s))return i;bool neg=s[0]=='-';x=0;for(size_t j=neg||s[0]=='+';j<s.size();++j)x=x*10+(neg?'0'-s[j]:s[j]-'0');return i;}ostream& operator<<(ostream& o,lll x){if(x<0)o<<'-';string s;do s+=char('0'+abs(int(x%10)));while(x/=10);reverse(s.begin(),s.end());return o<<s;}template<class T,class U>istream& operator>>(istream&,pair<T,U>&);template<class...T>istream& operator>>(istream&,tuple<T...>&);template<class T>istream& operator>>(istream&,vector<T>&);template<class T,class U>istream& operator>>(istream& i,pair<T,U>& a){return i>>a.first>>a.second;}template<size_t I=0,class...T>void read_tuple(istream& i,tuple<T...>& t){if constexpr(I<sizeof...(T))i>>get<I>(t),read_tuple<I+1>(i,t);}template<class...T>istream& operator>>(istream& i,tuple<T...>& t){return read_tuple(i,t),i;}template<class T>istream& operator>>(istream& i,vector<T>& a){for(auto& x:a)i>>x;return i;}template<class T,class U>bool cmin(T& x,const U& y){return y<x?(x=y,1):0;}template<class T,class U>bool cmax(T& x,const U& y){return x<y?(x=y,1):0;}const int mod1=998244353,mod2=1000000007;
+#ifndef ONLINE_JUDGE
 #include "CP_Header/debug.h"
 #else
 #define dbg(...) ;
 #endif
-#define all(x) begin(x), end(x)
-const int mod1 = 998244353, mod2 = 1e9 + 7;
+#define all(x) begin(x),end(x)
 #define MOD1
 #ifdef MOD1
-const int p = mod1; int fpow(ll x, ll y = mod1 - 2, int m = mod1) { int r = 1; for (; y; y >>= 1, x = (ll)x * x % m) if (y & 1) r = (ll)r * x % m; return r; }
+const int p=mod1;
 #else
-const int p = mod2; int fpow(ll x, ll y = mod2 - 2, int m = mod2) { int r = 1; for (; y; y >>= 1, x = (ll)x * x % m) if (y & 1) r = (ll)r * x % m; return r; }
+const int p=mod2;
 #endif
-// #define BINOM_ // Notice value of LIM !!
+int fpow(ll x,ll y=p-2,int m=p){int r=1;for(;y;y>>=1,x=x*x%m)if(y&1)r=r*x%m;return r;}
+// #define BINOM_
 #ifdef BINOM_
-const int LIM = 1e6 + 5;
-namespace BINOM
-{
-    int fac[LIM], inv[LIM], Inv[LIM];
-    void init()
-    {
-        fac[0] = fac[1] = inv[0] = inv[1] = Inv[0] = 1;
-        for (int i = 2; i < LIM; ++i) fac[i] = (ll)fac[i - 1] * i % p, inv[i] = p - (ll)p / i * inv[p % i] % p;
-        for (int i = 1; i < LIM; ++i) Inv[i] = (ll)Inv[i - 1] * inv[i] % p;
-    }
-    int C(int x, int y)
-    {
-        if (x < 0 || y < 0 || y > x) return 0;
-        return (ll)fac[x] * Inv[y] % p * Inv[x - y] % p;
-    }
-    int _ = (init(), 0);
-}
-using BINOM::C; using BINOM::fac; using BINOM::inv; using BINOM::Inv;
+const int LIM=1000005;namespace BINOM{int fac[LIM],inv[LIM],Inv[LIM];void init(){fac[0]=fac[1]=inv[0]=inv[1]=Inv[0]=Inv[1]=1;for(int i=2;i<LIM;++i)fac[i]=(ll)fac[i-1]*i%p,inv[i]=p-(ll)p/i*inv[p%i]%p,Inv[i]=(ll)Inv[i-1]*inv[i]%p;}int C(int x,int y){return x<0||y<0||y>x?0:(ll)fac[x]*Inv[y]%p*Inv[x-y]%p;}int _=(init(),0);}using BINOM::C,BINOM::fac,BINOM::inv,BINOM::Inv;
 #endif
 
 void solve()
